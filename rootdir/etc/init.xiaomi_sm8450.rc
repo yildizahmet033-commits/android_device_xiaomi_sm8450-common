@@ -119,6 +119,10 @@ on property:sys.boot_completed=1
     # Set thermal mode to mgame
     write /sys/devices/virtual/thermal/thermal_message/sconfig 20
 
+    # Allow camera HAL to boost camera-daemon CPU shares
+    chown cameraserver camera /dev/cpuctl/camera-daemon/cpu.shares
+    chmod 0664 /dev/cpuctl/camera-daemon/cpu.shares
+
 on property:persist.sys.xtra-daemon.enabled=*
     restart loc_launcher
 
